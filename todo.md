@@ -1,0 +1,14 @@
+Podcast model
+1. origin_id
+2. title
+3. url
+4. original_url
+5. link
+6. description
+7. author
+8. ownerName
+9. image
+10. artwork
+11. lastUpdateTime
+12. lastCrawlTime
+13. lastParseTime

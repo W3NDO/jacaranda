@@ -1,4 +1,22 @@
-<div>
-  <h1 class="font-bold text-4xl">Home#index</h1>
-  <p>Find me in app/views/home/index.html.erb</p>
+<div class="w-full flex">
+  <% unless @subscriptions %>
+    <div class="w-full flex flex-col items-center">
+        <h1 class="font-bold text-6xl my-5 ">It's Lonely Here :'( </h1>
+        <h3 class="font-bold text-2xl my-5"> Let's find your favourite podcasts! </h3>
+        <%= render partial: "shared/search" %>
+
+        <h3 class="font-bold text-2xl my-5"> Or select from our curated list </h3>
+        <div class="flex flex-wrap space-x-6">
+            <% @podcasts[0..4].each do |podcast| %>
+                <%= render partial: "podcast_card", locals: {podcast: podcast} %>
+            <% end %>
+        </div>
+    </div>
+  <% else %>
+    <% @subscriptions&.each do |sub| %>
+        <div>
+            <%= render partial: "podcast_card", locals: {podcast: sub} %>
+        </div>
+    <% end %>
+  <% end %>
 </div>

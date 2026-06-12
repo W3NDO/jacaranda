@@ -10,9 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_12_075113) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_12_084156) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "podcasts", force: :cascade do |t|
+    t.integer "origin_id"
+    t.string "title"
+    t.string "url"
+    t.string "original_url"
+    t.string "link"
+    t.text "description"
+    t.string "author"
+    t.string "owner_name"
+    t.string "image"
+    t.string "artwork"
+    t.datetime "last_update_time"
+    t.datetime "last_crawl_time"
+    t.datetime "last_parse_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "podcast_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
