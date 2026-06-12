@@ -22,8 +22,18 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="font-body bg-slate-900 text-white">
+      <nav class="w-full mt-0 mb-5 flex">
+          <!-- General Options -->
+          <div class="w-full py-5">
+              <ul class="flex lg:w-[50%] mx-auto justify-around">
+                  <% ["home", "favourites", "user"].each do |option| %>
+                    <li class="rounded-md border-slate-600 border p-2 hover:bg-slate-600"> <%= option.titleize %> </li>
+                  <% end %>
+              </ul>
+          </div>
+      </nav>
+    <main class="container mx-auto mt-10 px-5 flex">
       <%= yield %>
     </main>
   </body>
