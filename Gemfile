@@ -63,3 +63,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "devise", "~> 5.0"
+gem "rspec-rails", "~> 8.0"
+gem "friendly_id", "~> 5.7"
